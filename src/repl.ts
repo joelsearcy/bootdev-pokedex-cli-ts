@@ -1,7 +1,7 @@
 import { State } from "./state.js";
 
 export function startREPL(state: State) {
-  const rl = state.rl;
+  const rl = state.readline;
   const commands = state.commands;
   rl.prompt();
 

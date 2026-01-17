@@ -1,10 +1,9 @@
 import { createInterface, type Interface } from "readline";
-import { commandExit } from "./command_exit.js";
-import { commandHelp } from "./command_help.js";
+import { getCommands } from "./commands.js";
 
 export type State = {
+  readline: Interface;
   commands: Record<string, CLICommand>;
-  rl: Interface;
 };
 
 export type CLICommand = {
@@ -20,26 +19,8 @@ export function initState(): State {
     prompt: "Pokedex > ",
   });
 
-  const commands = getCommands();
-  const state: State = {
-    commands: commands,
-    rl: rl
-  };
-
-  return state;
-};
-
-function getCommands(): Record<string, CLICommand> {
   return {
-    exit: {
-      name: "exit",
-      description: "Exits the pokedex",
-      callback: commandExit,
-    },
-    help: {
-        name: "help",
-        description: "Displays a help message",
-        callback: commandHelp,
-    },
-  };
+    readline: rl,
+    commands: getCommands()
+  };;
 };
