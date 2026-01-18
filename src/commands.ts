@@ -1,5 +1,6 @@
 import { commandHelp } from "./command_help.js";
 import { commandExit } from "./command_exit.js";
+import { commandMap, commandMapb } from "./command_map.js";
 
 import type { CLICommand } from "./state.js";
 
@@ -14,6 +15,16 @@ export function getCommands(): Record<string, CLICommand> {
       name: "exit",
       description: "Exit the Pokedex",
       callback: commandExit,
+    },
+    map: {
+      name: "map",
+      description: "Displays the next page of locations",
+      callback: commandMap,
+    },
+    mapb: {
+      name: "mapb",
+      description: "Displays the previous page of locations",
+      callback: commandMapb,
     },
   };
 }
