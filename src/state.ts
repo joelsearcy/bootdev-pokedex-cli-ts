@@ -1,10 +1,11 @@
 import { createInterface, type Interface } from "readline";
 import { getCommands } from "./commands.js";
-import { PokeAPI } from "./pokeapi.js";
+import { PokeAPI, Pokemon } from "./pokeapi.js";
 
 export type State = {
   readline: Interface;
   commands: Record<string, CLICommand>;
+  pokedex: Record<string, Pokemon>;
   pokeAPI: PokeAPI;
   nextLocationsURL?: string;
   prevLocationsURL?: string;
@@ -26,6 +27,7 @@ export function initState(): State {
   return {
     readline: rl,
     commands: getCommands(),
+    pokedex: {},
     pokeAPI: new PokeAPI()
   };
 };
