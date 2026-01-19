@@ -2,7 +2,7 @@ import { Cache, CacheEntry } from "./pokecache.js";
 
 export class PokeAPI {
   private static readonly baseURL = "https://pokeapi.co/api/v2";
-  private cache = new Cache();
+  private cache = new Cache(5 * 60 * 1000); // 5 minutes
 
   constructor() {}
 
@@ -50,12 +50,18 @@ export type ShallowLocations = {
 export type Location = {
   id: number;
   name: string;
-  region: {
+  game_index: number;
+  encounter_method_rates: Array<unknown>;
+  location: {
     name: string;
     url: string;
   };
-  areas: Array<{
-    name: string;
-    url: string;
+  names: Array<unknown>;
+  pokemon_encounters: Array<{
+    pokemon: {
+      name: string;
+      url: string;
+    };
+    version_details: Array<unknown>;
   }>;
 };
